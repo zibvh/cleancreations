@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="login">
+
+<div id="header-slot"></div>
+
+<div class="container auth-shell">
+  <div class="auth-card">
+    <h1 style="margin-top:0;">Log in</h1>
+    <form id="login-form" class="form-grid">
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="field-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn" style="width:100%;">Log In</button>
+      <div class="form-status" id="login-status"></div>
+    </form>
+    <p class="auth-switch">Don't have an account? <a href="/signup">Sign up</a></p>
+  </div>
+</div>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('login-status');
+  try {
+    await fetchJSON('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+      }),
+    });
+    const params = new URLSearchParams(window.location.search);
+    window.location.href = params.get('redirect') || '/account';
+  } catch (err) {
+    status.className = 'form-status error';
+    status.textContent = err.message;
+  }
+});
+</script>
+</body>
+</html>

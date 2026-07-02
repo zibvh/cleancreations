@@ -1,0 +1,21 @@
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> Clean Creations</a>
+    <ul class="nav-links">
+      <li><a href="/" data-nav="index">Home</a></li>
+      <li><a href="/menu" data-nav="menu">Menu</a></li>
+      <li><a href="/subscriptions" data-nav="subscriptions">Subscriptions</a></li>
+      <li><a href="/blog" data-nav="blog">Blog</a></li>
+      <li data-admin-only style="display:none;"><a href="/admin" data-nav="admin">Admin</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/cart" class="btn btn-outline" style="position:relative;">
+        Cart
+        <span data-cart-count style="display:none; position:absolute; top:-8px; right:-10px; background:var(--rust); color:var(--bone); font-size:0.7rem; font-weight:700; width:1.3rem; height:1.3rem; border-radius:50%; align-items:center; justify-content:center;">0</span>
+      </a>
+      <a href="/login" class="btn" data-auth="out">Log In</a>
+      <a href="/account" class="btn" data-auth="in" style="display:none;">Hi, <span data-user-name>there</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>

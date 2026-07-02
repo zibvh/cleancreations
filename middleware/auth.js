@@ -1,17 +1,27 @@
 const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-function requireAdmin(req, res, next) {
-  const token = req.cookies?.admin_token;
+async function requireAuth(req, res, next) {
+  const token = req.cookies?.token;
   if (!token) {
-    return res.status(401).json({ error: 'Not logged in.' });
+    return res.status(401).json({ error: 'Please log in to continue.' });
   }
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.admin = payload;
+    const user = await User.findById(payload.id);
+    if (!user) return res.status(401).json({ error: 'Please log in to continue.' });
+    req.user = user;
     next();
   } catch (err) {
-    return res.status(401).json({ error: 'Session expired. Please log in again.' });
+    return res.status(401).json({ error: 'Your session expired. Please log in again.' });
   }
 }
 
-module.exports = { requireAdmin };
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({ error: 'Admin access required.' });
+  }
+  next();
+}
+
+module.exports = { requireAuth, requireAdmin };

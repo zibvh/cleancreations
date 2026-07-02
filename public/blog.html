@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="blog">
+
+<div id="header-slot"></div>
+
+<section style="padding-bottom:1rem;">
+  <div class="container">
+    <span class="eyebrow">Stories & updates</span>
+    <h1>Blog</h1>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="blog-grid" id="blog-grid"><p>Loading posts…</p></div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script>
+document.addEventListener('partials-ready', async () => {
+  try {
+    const posts = await fetchJSON('/api/blog');
+    const grid = document.getElementById('blog-grid');
+    grid.innerHTML = posts.length ? posts.map(blogCardHTML).join('') : '<p>No posts yet — check back soon.</p>';
+  } catch {
+    document.getElementById('blog-grid').innerHTML = '<p>Could not load posts.</p>';
+  }
+});
+</script>
+</body>
+</html>

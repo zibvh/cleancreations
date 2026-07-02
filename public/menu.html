@@ -5,37 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Menu — Clean Creations</title>
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
 </head>
-<body>
+<body data-page="menu">
 
-<header class="site-header">
-  <nav class="container nav">
-    <a href="/" class="brand"><span class="stamp">CC</span> <span data-field="restaurantName">Clean Creations</span></a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/menu" class="active">Menu</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/gallery">Gallery</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="/reservations" class="btn">Reserve a Table</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-    </div>
-  </nav>
-</header>
+<div id="header-slot"></div>
 
-<section style="padding-bottom: 1rem;">
+<section style="padding-bottom:0.5rem;">
   <div class="container">
-    <span class="eyebrow">Our Menu</span>
-    <h1>What we're cooking</h1>
-    <p style="max-width:560px;">Every dish is made to order from whole ingredients. Menu changes seasonally — tags mark what fits your table.</p>
-    <div class="menu-filters" id="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="vegan">Vegan</button>
-      <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
-      <button class="filter-btn" data-filter="gluten-free">Gluten-Free</button>
-      <button class="filter-btn" data-filter="chef-pick">Chef's Picks</button>
+    <span class="eyebrow">Order now</span>
+    <h1>Our menu</h1>
+    <p style="max-width:560px;">Order online for delivery, or browse what's available in store. Every meal lists its allergens up front.</p>
+    <div class="menu-type-toggle" id="menu-type-toggle">
+      <button data-type="online" class="active">Online Menu</button>
+      <button data-type="in-store">In-Store Menu</button>
     </div>
   </div>
 </section>
@@ -46,17 +29,9 @@
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> Clean Creations. All rights reserved.</span>
-      <span><a href="/admin">Staff Login</a></span>
-    </div>
-  </div>
-</footer>
+<div id="footer-slot"></div>
 
 <script src="/js/main.js"></script>
 <script src="/js/menu.js"></script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

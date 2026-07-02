@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Subscriptions — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="subscriptions">
+
+<div id="header-slot"></div>
+
+<section style="padding-bottom:1rem;">
+  <div class="container">
+    <span class="eyebrow">Never cook again</span>
+    <h1>Weekly meal subscriptions</h1>
+    <p style="max-width:560px;">Pick a plan, choose your meals, and we deliver fresh food every week. Pause or cancel anytime from your account.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="grid grid-3" id="plans-grid"><p>Loading plans…</p></div>
+  </div>
+</section>
+
+<section class="section-dim" id="build-section" style="display:none;">
+  <div class="container">
+    <span class="eyebrow">Step 2</span>
+    <h2 id="build-heading">Choose your meals</h2>
+    <p id="build-hint"></p>
+    <div class="meal-grid" id="subscription-meal-grid"></div>
+
+    <div class="card" style="margin-top:var(--space-3); max-width:520px;">
+      <div class="card-body">
+        <div class="field-group">
+          <label for="sub-address">Delivery address</label>
+          <input type="text" id="sub-address" placeholder="123 Main St, City">
+        </div>
+        <button class="btn" id="confirm-sub-btn" style="width:100%;">Confirm Subscription</button>
+        <div class="form-status" id="sub-status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script src="/js/subscriptions.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="account">
+
+<div id="header-slot"></div>
+
+<section>
+  <div class="container">
+
+    <div id="login-required" style="display:none; text-align:center; padding: var(--space-4) 0;">
+      <span class="eyebrow">Members only</span>
+      <h1>Log in to view your account</h1>
+      <div style="display:flex; gap:1rem; justify-content:center; margin-top:1rem;">
+        <a href="/login?redirect=/account" class="btn">Log In</a>
+        <a href="/signup" class="btn btn-outline">Create Account</a>
+      </div>
+    </div>
+
+    <div id="account-wrap" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-3); flex-wrap:wrap; gap:1rem;">
+        <div>
+          <span class="eyebrow">My Account</span>
+          <h1 style="margin:0;">Welcome back, <span data-user-name></span></h1>
+        </div>
+        <button class="btn btn-outline" data-logout>Log Out</button>
+      </div>
+
+      <div class="account-tabs">
+        <button class="account-tab active" data-tab="orders">Orders</button>
+        <button class="account-tab" data-tab="subscriptions">Subscriptions</button>
+        <button class="account-tab" data-tab="profile">Profile</button>
+      </div>
+
+      <div class="account-panel active" id="panel-orders">
+        <div id="orders-list"><p>Loading…</p></div>
+      </div>
+
+      <div class="account-panel" id="panel-subscriptions">
+        <div id="subs-list"><p>Loading…</p></div>
+        <a href="/subscriptions" class="btn" style="margin-top:1rem;">Start a New Subscription</a>
+      </div>
+
+      <div class="account-panel" id="panel-profile">
+        <form id="profile-form" class="form-grid" style="max-width:480px;">
+          <div class="field-group"><label for="p-name">Name</label><input id="p-name"></div>
+          <div class="field-group"><label for="p-phone">Phone</label><input id="p-phone"></div>
+          <div class="form-row-2">
+            <div class="field-group"><label for="p-line1">Address</label><input id="p-line1"></div>
+            <div class="field-group"><label for="p-city">City</label><input id="p-city"></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field-group"><label for="p-state">State</label><input id="p-state"></div>
+            <div class="field-group"><label for="p-zip">ZIP</label><input id="p-zip"></div>
+          </div>
+          <button type="submit" class="btn">Save Profile</button>
+          <div class="form-status" id="profile-status"></div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script src="/js/account.js"></script>
+</body>
+</html>

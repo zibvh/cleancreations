@@ -1,338 +1,364 @@
-document.addEventListener('DOMContentLoaded', () => {
-  checkSession();
+document.addEventListener('partials-ready', () => {
+  checkAdminSession();
 
   document.getElementById('login-form').addEventListener('submit', handleLogin);
-  document.getElementById('logout-btn').addEventListener('click', handleLogout);
-  document.getElementById('content-form').addEventListener('submit', handleContentSave);
-  document.getElementById('menu-add-form').addEventListener('submit', handleMenuAdd);
-  document.getElementById('gallery-add-form').addEventListener('submit', handleGalleryAdd);
+  document.getElementById('meal-add-form').addEventListener('submit', handleMealAdd);
+  document.getElementById('blog-add-form').addEventListener('submit', handleBlogAdd);
+  document.getElementById('plan-add-form').addEventListener('submit', handlePlanAdd);
+  document.getElementById('add-size-row').addEventListener('click', () => addSizeRow());
+  addSizeRow(); // start with one size row
 
-  document.querySelectorAll('.admin-tab').forEach((tab) => {
-    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
-  });
+  document.querySelectorAll('.admin-tab').forEach((tab) =>
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${tab.dataset.tab}`));
+    })
+  );
 });
 
-async function checkSession() {
-  const res = await fetch('/api/auth/me');
-  if (res.ok) {
-    showDashboard();
+function checkAdminSession() {
+  if (window.__currentUser && window.__currentUser.role === 'admin') {
+    showAdmin();
+  } else if (window.__currentUser) {
+    document.getElementById('login-shell').style.display = 'none';
+    document.getElementById('not-admin-shell').style.display = 'block';
   }
 }
 
 async function handleLogin(e) {
   e.preventDefault();
   const status = document.getElementById('login-status');
-  const email = document.getElementById('login-email').value.trim();
-  const password = document.getElementById('login-password').value;
-
   try {
-    const res = await fetch('/api/auth/login', {
+    const user = await fetchJSON('/api/auth/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value,
+      }),
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Login failed.');
-    showDashboard();
+    window.__currentUser = user;
+    if (user.role !== 'admin') {
+      document.getElementById('login-shell').style.display = 'none';
+      document.getElementById('not-admin-shell').style.display = 'block';
+      return;
+    }
+    showAdmin();
   } catch (err) {
     status.className = 'form-status error';
     status.textContent = err.message;
   }
 }
 
-async function handleLogout() {
-  await fetch('/api/auth/logout', { method: 'POST' });
-  document.getElementById('admin-shell').style.display = 'none';
-  document.getElementById('login-shell').style.display = 'block';
-}
-
-function showDashboard() {
+function showAdmin() {
   document.getElementById('login-shell').style.display = 'none';
+  document.getElementById('not-admin-shell').style.display = 'none';
   document.getElementById('admin-shell').style.display = 'block';
-  loadContent();
-  loadMenuAdmin();
-  loadReservations();
-  loadMessages();
+  loadMeals();
+  loadBlog();
+  loadOrders();
+  loadSubs();
+  loadPlans();
 }
 
-function switchTab(tab) {
-  document.querySelectorAll('.admin-tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
-  document.querySelectorAll('.admin-panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${tab}`));
+/* ---------------- Meal sizes builder ---------------- */
+function addSizeRow() {
+  const wrap = document.getElementById('size-rows');
+  const row = document.createElement('div');
+  row.className = 'form-row-2';
+  row.style.cssText = 'grid-template-columns: repeat(5,1fr); gap:0.5rem; align-items:end; margin-bottom:0.5rem;';
+  row.innerHTML = `
+    <div class="field-group" style="margin-bottom:0;"><label>Label</label><input class="size-label" placeholder="Regular" required></div>
+    <div class="field-group" style="margin-bottom:0;"><label>Price ($)</label><input class="size-price" type="number" step="0.01" min="0" required></div>
+    <div class="field-group" style="margin-bottom:0;"><label>Calories</label><input class="size-cal" type="number" min="0" required></div>
+    <div class="field-group" style="margin-bottom:0;"><label>Protein/Carbs/Fat (g)</label>
+      <div style="display:flex; gap:0.3rem;">
+        <input class="size-protein" type="number" min="0" placeholder="P">
+        <input class="size-carbs" type="number" min="0" placeholder="C">
+        <input class="size-fat" type="number" min="0" placeholder="F">
+      </div>
+    </div>
+    <button type="button" class="small-btn danger" data-remove-size>Remove</button>`;
+  row.querySelector('[data-remove-size]').addEventListener('click', () => row.remove());
+  wrap.appendChild(row);
 }
 
-/* ---------------- Site content ---------------- */
-async function loadContent() {
-  const res = await fetch('/api/content');
-  const content = await res.json();
-  const form = document.getElementById('content-form');
-  ['restaurantName', 'tagline', 'heroImage', 'aboutTitle', 'aboutBody', 'aboutImage', 'address', 'phone', 'email'].forEach((field) => {
-    if (form.elements[field]) form.elements[field].value = content[field] || '';
-  });
-  document.getElementById('c-hours').value = (content.hours || [])
-    .map((h) => `${h.day} | ${h.time}`)
-    .join('\n');
-  window.__galleryCache = content.gallery || [];
-  renderGalleryAdmin();
+function collectSizes() {
+  return [...document.querySelectorAll('#size-rows > div')].map((row) => ({
+    label: row.querySelector('.size-label').value.trim(),
+    price: parseFloat(row.querySelector('.size-price').value),
+    calories: parseInt(row.querySelector('.size-cal').value, 10),
+    protein: parseFloat(row.querySelector('.size-protein').value) || 0,
+    carbs: parseFloat(row.querySelector('.size-carbs').value) || 0,
+    fat: parseFloat(row.querySelector('.size-fat').value) || 0,
+  }));
 }
 
-async function handleContentSave(e) {
+function csvToArray(str) {
+  return (str || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/* ---------------- Meals ---------------- */
+async function handleMealAdd(e) {
   e.preventDefault();
-  const status = document.getElementById('content-status');
   const form = e.target;
+  const status = document.getElementById('meal-add-status');
+  const sizes = collectSizes();
 
-  const hours = document
-    .getElementById('c-hours')
-    .value.split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [day, time] = line.split('|').map((s) => s.trim());
-      return { day, time: time || '' };
-    });
-
-  const payload = {
-    restaurantName: form.restaurantName.value.trim(),
-    tagline: form.tagline.value.trim(),
-    heroImage: form.heroImage.value.trim(),
-    aboutTitle: form.aboutTitle.value.trim(),
-    aboutBody: form.aboutBody.value.trim(),
-    aboutImage: form.aboutImage.value.trim(),
-    address: form.address.value.trim(),
-    phone: form.phone.value.trim(),
-    email: form.email.value.trim(),
-    hours,
-  };
-
-  try {
-    const res = await fetch('/api/content', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Could not save.');
-    status.className = 'form-status success';
-    status.textContent = 'Saved. Changes are live on the site now.';
-  } catch (err) {
+  if (sizes.length === 0 || sizes.some((s) => !s.label || isNaN(s.price) || isNaN(s.calories))) {
     status.className = 'form-status error';
-    status.textContent = err.message;
+    status.textContent = 'Please fill in at least one complete size (label, price, calories).';
+    return;
   }
-}
 
-/* ---------------- Menu ---------------- */
-async function loadMenuAdmin() {
-  const res = await fetch('/api/menu/all');
-  if (!res.ok) return;
-  const items = await res.json();
-  const tbody = document.querySelector('#menu-table tbody');
-  tbody.innerHTML = items
-    .map(
-      (item) => `
-      <tr>
-        <td>${escapeHtml(item.name)}</td>
-        <td>${escapeHtml(item.category)}</td>
-        <td>$${Number(item.price).toFixed(2)}</td>
-        <td>${item.available ? 'Yes' : 'No'}</td>
-        <td style="white-space:nowrap;">
-          <button class="small-btn" data-toggle="${item._id}" data-available="${item.available}">${item.available ? 'Hide' : 'Show'}</button>
-          <button class="small-btn danger" data-delete="${item._id}">Delete</button>
-        </td>
-      </tr>`
-    )
-    .join('');
-
-  tbody.querySelectorAll('[data-toggle]').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      await fetch(`/api/menu/${btn.dataset.toggle}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ available: btn.dataset.available !== 'true' }),
-      });
-      loadMenuAdmin();
-    })
-  );
-  tbody.querySelectorAll('[data-delete]').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      if (!confirm('Delete this menu item?')) return;
-      await fetch(`/api/menu/${btn.dataset.delete}`, { method: 'DELETE' });
-      loadMenuAdmin();
-    })
-  );
-}
-
-async function handleMenuAdd(e) {
-  e.preventDefault();
-  const form = e.target;
-  const status = document.getElementById('menu-add-status');
   const payload = {
     name: form.name.value.trim(),
     description: form.description.value.trim(),
-    price: parseFloat(form.price.value),
     category: form.category.value,
-    tags: form.tags.value
-      .split(',')
-      .map((t) => t.trim().toLowerCase())
-      .filter(Boolean),
+    menuType: form.menuType.value,
+    subscriptionEligible: form.subscriptionEligible.checked,
+    images: csvToArray(form.images.value),
+    allergens: csvToArray(form.allergens.value).map((a) => a.toLowerCase()),
+    ingredients: csvToArray(form.ingredients.value),
+    tags: csvToArray(form.tags.value).map((t) => t.toLowerCase()),
+    sizes,
   };
+
   try {
-    const res = await fetch('/api/menu', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Could not add item.');
+    await fetchJSON('/api/meals', { method: 'POST', body: JSON.stringify(payload) });
     status.className = 'form-status success';
     status.textContent = `Added "${payload.name}".`;
     form.reset();
-    loadMenuAdmin();
+    document.getElementById('size-rows').innerHTML = '';
+    addSizeRow();
+    loadMeals();
   } catch (err) {
     status.className = 'form-status error';
     status.textContent = err.message;
   }
 }
 
-/* ---------------- Gallery ---------------- */
-function renderGalleryAdmin() {
-  const grid = document.getElementById('gallery-admin-grid');
-  const gallery = window.__galleryCache || [];
-  if (gallery.length === 0) {
-    grid.innerHTML = '<p class="hint">No photos yet — add one above.</p>';
-    return;
+async function loadMeals() {
+  try {
+    const meals = await fetchJSON('/api/meals/all');
+    const tbody = document.querySelector('#meals-table tbody');
+    tbody.innerHTML = meals
+      .map(
+        (m) => `
+      <tr>
+        <td>${escapeHtml(m.name)}</td>
+        <td>${escapeHtml(m.category)}</td>
+        <td>${m.menuType}</td>
+        <td>${m.available ? 'Yes' : 'No'}</td>
+        <td style="white-space:nowrap;">
+          <button class="small-btn" data-toggle-meal="${m._id}" data-available="${m.available}">${m.available ? 'Hide' : 'Show'}</button>
+          <button class="small-btn danger" data-delete-meal="${m._id}">Delete</button>
+        </td>
+      </tr>`
+      )
+      .join('');
+
+    tbody.querySelectorAll('[data-toggle-meal]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        await fetchJSON(`/api/meals/${btn.dataset.toggleMeal}`, {
+          method: 'PUT',
+          body: JSON.stringify({ available: btn.dataset.available !== 'true' }),
+        });
+        loadMeals();
+      })
+    );
+    tbody.querySelectorAll('[data-delete-meal]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this meal?')) return;
+        await fetchJSON(`/api/meals/${btn.dataset.deleteMeal}`, { method: 'DELETE' });
+        loadMeals();
+      })
+    );
+  } catch (err) {
+    console.error(err);
   }
-  grid.innerHTML = gallery
-    .map(
-      (src, i) => `
-      <div style="position:relative;">
-        <img src="${src}" alt="Gallery photo">
-        <button class="small-btn danger" data-remove-photo="${i}" style="position:absolute; top:6px; right:6px;">Remove</button>
-      </div>`
-    )
-    .join('');
-  grid.querySelectorAll('[data-remove-photo]').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      const idx = parseInt(btn.dataset.removePhoto, 10);
-      window.__galleryCache.splice(idx, 1);
-      await saveGallery();
-    })
-  );
 }
 
-async function handleGalleryAdd(e) {
+/* ---------------- Blog ---------------- */
+async function handleBlogAdd(e) {
   e.preventDefault();
   const form = e.target;
-  const status = document.getElementById('gallery-add-status');
-  const url = form.url.value.trim();
-  if (!url) return;
-  window.__galleryCache = window.__galleryCache || [];
-  window.__galleryCache.push(url);
-  form.reset();
+  const status = document.getElementById('blog-add-status');
   try {
-    await saveGallery();
+    await fetchJSON('/api/blog', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: form.title.value.trim(),
+        excerpt: form.excerpt.value.trim(),
+        coverImage: form.coverImage.value.trim(),
+        body: form.body.value.trim(),
+      }),
+    });
     status.className = 'form-status success';
-    status.textContent = 'Photo added.';
+    status.textContent = 'Post published.';
+    form.reset();
+    loadBlog();
   } catch (err) {
     status.className = 'form-status error';
-    status.textContent = 'Could not add photo.';
+    status.textContent = err.message;
   }
 }
 
-async function saveGallery() {
-  await fetch('/api/content', {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ gallery: window.__galleryCache }),
-  });
-  renderGalleryAdmin();
-}
-
-/* ---------------- Reservations ---------------- */
-async function loadReservations() {
-  const res = await fetch('/api/reservations');
-  if (!res.ok) return;
-  const reservations = await res.json();
-  const tbody = document.querySelector('#reservations-table tbody');
-  if (reservations.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7">No reservations yet.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = reservations
-    .map(
-      (r) => `
+async function loadBlog() {
+  try {
+    const posts = await fetchJSON('/api/blog/all');
+    const tbody = document.querySelector('#blog-table tbody');
+    tbody.innerHTML = posts
+      .map(
+        (p) => `
       <tr>
-        <td>${escapeHtml(r.name)}</td>
-        <td>${r.partySize}</td>
-        <td>${r.date}</td>
-        <td>${r.time}</td>
-        <td>${escapeHtml(r.email)}<br>${escapeHtml(r.phone)}</td>
+        <td>${escapeHtml(p.title)}</td>
+        <td>${p.published ? 'Yes' : 'No'}</td>
+        <td style="white-space:nowrap;">
+          <button class="small-btn" data-toggle-post="${p._id}" data-published="${p.published}">${p.published ? 'Unpublish' : 'Publish'}</button>
+          <button class="small-btn danger" data-delete-post="${p._id}">Delete</button>
+        </td>
+      </tr>`
+      )
+      .join('');
+
+    tbody.querySelectorAll('[data-toggle-post]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        await fetchJSON(`/api/blog/${btn.dataset.togglePost}`, {
+          method: 'PUT',
+          body: JSON.stringify({ published: btn.dataset.published !== 'true' }),
+        });
+        loadBlog();
+      })
+    );
+    tbody.querySelectorAll('[data-delete-post]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this post?')) return;
+        await fetchJSON(`/api/blog/${btn.dataset.deletePost}`, { method: 'DELETE' });
+        loadBlog();
+      })
+    );
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* ---------------- Orders ---------------- */
+async function loadOrders() {
+  try {
+    const orders = await fetchJSON('/api/orders');
+    const tbody = document.querySelector('#orders-table tbody');
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5">No orders yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = orders
+      .map(
+        (o) => `
+      <tr>
+        <td>${escapeHtml(o.user?.name || 'Unknown')}<br><span class="hint">${escapeHtml(o.user?.email || '')}</span></td>
+        <td>${o.items.map((i) => `${i.quantity}× ${escapeHtml(i.name)}`).join('<br>')}</td>
+        <td>${o.fulfillment}</td>
+        <td>${money(o.total)}</td>
         <td>
-          <select data-status="${r._id}">
-            <option value="pending" ${r.status === 'pending' ? 'selected' : ''}>Pending</option>
-            <option value="confirmed" ${r.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
-            <option value="cancelled" ${r.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+          <select data-order-status="${o._id}">
+            ${['received', 'preparing', 'ready', 'completed', 'cancelled']
+              .map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`)
+              .join('')}
           </select>
         </td>
-        <td><button class="small-btn danger" data-delete-res="${r._id}">Delete</button></td>
       </tr>`
-    )
-    .join('');
+      )
+      .join('');
 
-  tbody.querySelectorAll('[data-status]').forEach((sel) =>
-    sel.addEventListener('change', async () => {
-      await fetch(`/api/reservations/${sel.dataset.status}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: sel.value }),
-      });
-    })
-  );
-  tbody.querySelectorAll('[data-delete-res]').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      if (!confirm('Delete this reservation?')) return;
-      await fetch(`/api/reservations/${btn.dataset.deleteRes}`, { method: 'DELETE' });
-      loadReservations();
-    })
-  );
-}
-
-/* ---------------- Messages ---------------- */
-async function loadMessages() {
-  const res = await fetch('/api/messages');
-  if (!res.ok) return;
-  const messages = await res.json();
-  const container = document.getElementById('messages-list');
-  if (messages.length === 0) {
-    container.innerHTML = '<p>No messages yet.</p>';
-    return;
+    tbody.querySelectorAll('[data-order-status]').forEach((sel) =>
+      sel.addEventListener('change', async () => {
+        await fetchJSON(`/api/orders/${sel.dataset.orderStatus}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: sel.value }),
+        });
+      })
+    );
+  } catch (err) {
+    console.error(err);
   }
-  container.innerHTML = messages
-    .map(
-      (m) => `
-      <div class="card" style="margin-bottom:1rem;">
-        <div class="card-body">
-          <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
-            <div>
-              <strong>${escapeHtml(m.name)}</strong> — ${escapeHtml(m.email)}
-              ${m.subject ? `<div class="hint">${escapeHtml(m.subject)}</div>` : ''}
-            </div>
-            <button class="small-btn danger" data-delete-msg="${m._id}">Delete</button>
-          </div>
-          <p style="margin-top:0.75rem;">${escapeHtml(m.message)}</p>
-        </div>
-      </div>`
-    )
-    .join('');
-
-  container.querySelectorAll('[data-delete-msg]').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      await fetch(`/api/messages/${btn.dataset.deleteMsg}`, { method: 'DELETE' });
-      loadMessages();
-    })
-  );
 }
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str || '';
-  return div.innerHTML;
+/* ---------------- Subscriptions ---------------- */
+async function loadSubs() {
+  try {
+    const subs = await fetchJSON('/api/subscriptions');
+    const tbody = document.querySelector('#subs-table tbody');
+    if (subs.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4">No subscriptions yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = subs
+      .map(
+        (s) => `
+      <tr>
+        <td>${escapeHtml(s.user?.name || 'Unknown')}<br><span class="hint">${escapeHtml(s.user?.email || '')}</span></td>
+        <td>${escapeHtml(s.planName)}</td>
+        <td>${s.selectedMeals.map((m) => escapeHtml(m.name)).join(', ')}</td>
+        <td><span class="status-pill ${s.status}">${s.status}</span></td>
+      </tr>`
+      )
+      .join('');
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+/* ---------------- Plans ---------------- */
+async function handlePlanAdd(e) {
+  e.preventDefault();
+  const form = e.target;
+  const status = document.getElementById('plan-add-status');
+  try {
+    await fetchJSON('/api/plans', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: form.name.value.trim(),
+        mealsPerWeek: parseInt(form.mealsPerWeek.value, 10),
+        pricePerWeek: parseFloat(form.pricePerWeek.value),
+        description: form.description.value.trim(),
+      }),
+    });
+    status.className = 'form-status success';
+    status.textContent = 'Plan added.';
+    form.reset();
+    loadPlans();
+  } catch (err) {
+    status.className = 'form-status error';
+    status.textContent = err.message;
+  }
+}
+
+async function loadPlans() {
+  try {
+    const plans = await fetchJSON('/api/plans/all');
+    const tbody = document.querySelector('#plans-table tbody');
+    tbody.innerHTML = plans
+      .map(
+        (p) => `
+      <tr>
+        <td>${escapeHtml(p.name)}</td>
+        <td>${p.mealsPerWeek}</td>
+        <td>${money(p.pricePerWeek)}</td>
+        <td><button class="small-btn danger" data-delete-plan="${p._id}">Delete</button></td>
+      </tr>`
+      )
+      .join('');
+    tbody.querySelectorAll('[data-delete-plan]').forEach((btn) =>
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this plan?')) return;
+        await fetchJSON(`/api/plans/${btn.dataset.deletePlan}`, { method: 'DELETE' });
+        loadPlans();
+      })
+    );
+  } catch (err) {
+    console.error(err);
+  }
 }

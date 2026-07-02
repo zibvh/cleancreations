@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="checkout">
+
+<div id="header-slot"></div>
+
+<section>
+  <div class="container" style="max-width:640px;">
+
+    <div id="login-required" style="display:none; text-align:center; padding: var(--space-4) 0;">
+      <span class="eyebrow">Almost there</span>
+      <h1>Log in to check out</h1>
+      <p>You'll need an account so we can save your order and delivery details.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; margin-top:1rem;">
+        <a href="/login" class="btn">Log In</a>
+        <a href="/signup" class="btn btn-outline">Create Account</a>
+      </div>
+    </div>
+
+    <div id="checkout-form-wrap" style="display:none;">
+      <span class="eyebrow">Checkout</span>
+      <h1>Complete your order</h1>
+
+      <div id="order-summary" style="margin-bottom:var(--space-3);"></div>
+
+      <form id="checkout-form" class="form-grid">
+        <div class="field-group">
+          <label>Fulfillment</label>
+          <div class="menu-type-toggle" id="fulfillment-toggle">
+            <button type="button" data-fulfillment="delivery" class="active">Delivery</button>
+            <button type="button" data-fulfillment="pickup">Pickup</button>
+          </div>
+        </div>
+        <div class="field-group" id="delivery-address-group">
+          <label for="deliveryAddress">Delivery address</label>
+          <input type="text" id="deliveryAddress" name="deliveryAddress" placeholder="123 Main St, City">
+        </div>
+        <div class="field-group">
+          <label for="notes">Order notes</label>
+          <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+        </div>
+        <button type="submit" class="btn" id="place-order-btn">Place Order</button>
+        <div class="form-status" id="checkout-status"></div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="post">
+
+<div id="header-slot"></div>
+
+<section>
+  <div class="container" id="post-content">
+    <p>Loading…</p>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script src="/js/main.js"></script>
+<script>
+document.addEventListener('partials-ready', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+  const container = document.getElementById('post-content');
+  if (!slug) {
+    container.innerHTML = '<p>Post not found.</p>';
+    return;
+  }
+  try {
+    const post = await fetchJSON(`/api/blog/${slug}`);
+    document.title = `${post.title} — Clean Creations`;
+    const date = new Date(post.publishedAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
+    container.innerHTML = `
+      <div class="blog-post-body">
+        <span class="eyebrow">${date} · ${escapeHtml(post.author)}</span>
+        <h1>${escapeHtml(post.title)}</h1>
+        ${post.coverImage ? `<img src="${post.coverImage}" alt="${escapeHtml(post.title)}" style="border-radius:3px; margin-bottom:var(--space-3);">` : ''}
+        ${post.body.split('\n').filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        <a href="/blog" class="btn btn-outline">&larr; Back to Blog</a>
+      </div>`;
+  } catch (err) {
+    container.innerHTML = `<p>${escapeHtml(err.message)}</p>`;
+  }
+});
+</script>
+</body>
+</html>

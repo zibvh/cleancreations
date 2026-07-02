@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: clean-creations
+    name: cleancreations-eats
     env: node
     plan: free
     buildCommand: npm install
@@ -14,5 +14,7 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+      - key: ADMIN_NAME
+        value: Owner
       - key: NODE_ENV
         value: production

@@ -1,0 +1,115 @@
+/* ============================================
+   Extensions on top of style.css for the ordering/subscription platform
+   ============================================ */
+
+/* ---------- Menu type toggle ---------- */
+.menu-type-toggle { display: inline-flex; border: 1.5px solid var(--olive); border-radius: 999px; overflow: hidden; margin-bottom: var(--space-3); }
+.menu-type-toggle button {
+  border: none; background: transparent; color: var(--olive); font-weight: 600; padding: 0.6rem 1.3rem; cursor: pointer;
+}
+.menu-type-toggle button.active { background: var(--olive); color: var(--bone); }
+
+/* ---------- Meal grid / card ---------- */
+.meal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.meal-card {
+  background: var(--bone); border: 1px solid rgba(28,27,23,0.1); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex; flex-direction: column;
+}
+.meal-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(28,27,23,0.12); }
+.meal-card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.meal-card-body { padding: var(--space-2) var(--space-2) var(--space-3); flex: 1; display: flex; flex-direction: column; }
+.meal-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.meal-card-name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; margin: 0.4rem 0 0.2rem; }
+.meal-card-price { font-family: var(--font-display); font-weight: 700; color: var(--rust); white-space: nowrap; }
+.meal-card-desc { font-size: 0.88rem; color: rgba(28,27,23,0.65); flex: 1; }
+
+.allergen-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; font-weight: 700;
+  padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(168,70,46,0.1); color: var(--rust);
+  white-space: nowrap;
+}
+.allergen-badge.none { background: rgba(47,59,42,0.1); color: var(--olive); }
+
+/* ---------- Meal detail page ---------- */
+.meal-gallery-main { border-radius: var(--radius); overflow: hidden; margin-bottom: 0.75rem; }
+.meal-gallery-main img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.meal-gallery-thumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.meal-gallery-thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 3px; cursor: pointer; border: 2px solid transparent; opacity: 0.7; }
+.meal-gallery-thumbs img.active { border-color: var(--olive); opacity: 1; }
+
+.size-options { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: var(--space-2) 0; }
+.size-option {
+  border: 1.5px solid rgba(28,27,23,0.2); border-radius: var(--radius); padding: 0.7rem 1rem; cursor: pointer;
+  background: var(--bone); min-width: 110px; text-align: center;
+}
+.size-option.selected { border-color: var(--olive); background: rgba(47,59,42,0.06); }
+.size-option .label { font-weight: 700; font-size: 0.9rem; }
+.size-option .price { color: var(--rust); font-weight: 700; }
+.size-option .cal { font-size: 0.78rem; color: rgba(28,27,23,0.6); }
+
+.macro-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin: var(--space-2) 0; }
+.macro-box { background: var(--bone-dim); border-radius: var(--radius); padding: 0.9rem 0.5rem; text-align: center; }
+.macro-box .value { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
+.macro-box .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(28,27,23,0.6); }
+@media (max-width: 560px) { .macro-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.ingredient-list, .allergen-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ingredient-list li { background: var(--bone-dim); padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.85rem; }
+
+.qty-stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--olive); border-radius: var(--radius); overflow: hidden; }
+.qty-stepper button { background: transparent; border: none; width: 2.2rem; height: 2.6rem; font-size: 1.1rem; cursor: pointer; color: var(--olive); }
+.qty-stepper span { width: 2.4rem; text-align: center; font-weight: 700; }
+
+/* ---------- Cart ---------- */
+.cart-line { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-2) 0; border-bottom: 1px dashed rgba(28,27,23,0.15); }
+.cart-line img { width: 72px; height: 72px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
+.cart-line-info { flex: 1; }
+.cart-summary-row { display: flex; justify-content: space-between; padding: 0.4rem 0; }
+.cart-summary-row.total { font-weight: 700; font-size: 1.2rem; border-top: 1px solid rgba(28,27,23,0.15); padding-top: 0.8rem; margin-top: 0.4rem; }
+.empty-state { text-align: center; padding: var(--space-5) 0; color: rgba(28,27,23,0.6); }
+
+/* ---------- Auth forms ---------- */
+.auth-shell { max-width: 420px; margin: var(--space-5) auto; }
+.auth-card { background: var(--bone); border: 1px solid rgba(28,27,23,0.1); padding: var(--space-4); border-radius: var(--radius); }
+.auth-switch { text-align: center; margin-top: var(--space-2); font-size: 0.92rem; }
+.auth-switch a { color: var(--rust); font-weight: 700; }
+
+/* ---------- Plans ---------- */
+.plan-card { background: var(--bone); border: 2px solid rgba(28,27,23,0.1); border-radius: var(--radius); padding: var(--space-3); text-align: center; }
+.plan-card.featured { border-color: var(--mustard); position: relative; }
+.plan-price { font-family: var(--font-display); font-weight: 900; font-size: 2.4rem; color: var(--rust); margin: 0.5rem 0; }
+.plan-price span { font-size: 1rem; font-weight: 600; color: var(--ink); }
+
+/* ---------- Blog ---------- */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-3); }
+.blog-card img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+.blog-meta { font-size: 0.82rem; color: rgba(28,27,23,0.55); margin-bottom: 0.3rem; }
+.blog-post-body { max-width: 680px; margin: 0 auto; font-size: 1.05rem; line-height: 1.8; }
+.blog-post-body p { margin-bottom: 1.2rem; }
+
+/* ---------- Account dashboard ---------- */
+.account-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: var(--space-3); }
+.account-tab { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--olive); background: transparent; color: var(--olive); font-weight: 600; cursor: pointer; }
+.account-tab.active { background: var(--olive); color: var(--bone); }
+.account-panel { display: none; }
+.account-panel.active { display: block; }
+.status-pill { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.status-pill.active, .status-pill.received, .status-pill.completed { background: #dfe9d5; color: #33441f; }
+.status-pill.paused, .status-pill.preparing, .status-pill.ready { background: #f6e4c1; color: #7a5b0f; }
+.status-pill.cancelled { background: #f3dcd6; color: #7a2c17; }
+
+/* ---------- Admin (shared with dashboard) ---------- */
+.admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: var(--space-3); }
+.admin-tab { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--olive); background: transparent; color: var(--olive); font-weight: 600; cursor: pointer; }
+.admin-tab.active { background: var(--olive); color: var(--bone); }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+.admin-table { width: 100%; border-collapse: collapse; background: var(--bone); }
+.admin-table th, .admin-table td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid rgba(28,27,23,0.1); font-size: 0.88rem; vertical-align: top; }
+.admin-table th { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; color: rgba(28,27,23,0.6); }
+.small-btn { font-size: 0.8rem; padding: 0.4rem 0.75rem; border-radius: 3px; border: 1.5px solid var(--olive); background: transparent; color: var(--olive); cursor: pointer; }
+.small-btn.danger { border-color: var(--rust); color: var(--rust); }
+.card-form { background: var(--bone); border: 1px solid rgba(28,27,23,0.1); padding: var(--space-3); border-radius: var(--radius); }
+.field-group { margin-bottom: var(--space-2); }
+.hint { font-size: 0.82rem; color: rgba(28,27,23,0.6); margin-top: -0.5rem; }
