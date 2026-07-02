@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservations — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> <span data-field="restaurantName">Clean Creations</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/reservations" class="btn">Reserve a Table</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section>
+  <div class="container grid grid-2">
+    <div>
+      <span class="eyebrow">Book ahead</span>
+      <h1>Reserve a table</h1>
+      <p style="max-width:440px;">Tell us when you're coming and how many. We'll confirm by email or phone shortly after.</p>
+      <ul class="hours-list" data-hours-list style="max-width:440px; margin-top:2rem;"></ul>
+    </div>
+
+    <form id="reservation-form" class="form-grid" novalidate>
+      <div class="form-row-2">
+        <div>
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required>
+        </div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+        <div>
+          <label for="time">Time</label>
+          <input type="time" id="time" name="time" required>
+        </div>
+      </div>
+      <div>
+        <label for="partySize">Party size</label>
+        <input type="number" id="partySize" name="partySize" min="1" max="20" value="2" required>
+      </div>
+      <div>
+        <label for="notes">Notes (allergies, occasions, seating requests)</label>
+        <textarea id="notes" name="notes" placeholder="Optional"></textarea>
+      </div>
+      <button type="submit" class="btn" id="submit-btn">Request Reservation</button>
+      <div class="form-status" id="form-status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Clean Creations. All rights reserved.</span>
+      <span><a href="/admin">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script src="/js/reservations.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

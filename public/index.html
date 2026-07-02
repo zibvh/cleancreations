@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Creations — Real Food, Honestly Made</title>
+<meta name="description" content="Clean Creations is a modern restaurant serving fresh, honestly-made food from whole ingredients. Reserve a table or explore our menu.">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> <span data-field="restaurantName">Clean Creations</span></a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/reservations" class="btn">Reserve a Table</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" style="background-image: url('/images/hero.jpg');">
+  <div class="container hero-content">
+    <span class="eyebrow">Now Opening</span>
+    <h1 data-field="tagline">Real food, honestly made.</h1>
+    <p class="lede">Whole ingredients, cooked to order, served without pretense. Clean Creations brings honest, seasonal cooking to your table.</p>
+    <div class="hero-actions">
+      <a href="/reservations" class="btn btn-light">Reserve a Table</a>
+      <a href="/menu" class="btn btn-outline" style="border-color:var(--bone); color:var(--bone);">View the Menu</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What we're about</span>
+      <h2>Cooking, without the shortcuts</h2>
+      <p>Every dish starts with whole ingredients — nothing pre-made, nothing you can't pronounce. We source close to home and cook everything to order.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <img src="/images/dish-1.jpg" alt="Seasonal dish at Clean Creations">
+        <div class="card-body">
+          <span class="tag-stamp">Seasonal</span>
+          <h3>Menu that changes with the season</h3>
+          <p>We build our menu around what's fresh, not what's convenient.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="/images/dish-2.jpg" alt="Locally sourced ingredients">
+        <div class="card-body">
+          <span class="tag-stamp rust">Local</span>
+          <h3>Sourced close to home</h3>
+          <p>We work directly with local farms and purveyors whenever we can.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="/images/dish-3.jpg" alt="Dietary friendly dishes">
+        <div class="card-body">
+          <span class="tag-stamp mustard">For everyone</span>
+          <h3>Options for every table</h3>
+          <p>Vegan, vegetarian, and gluten-free options marked clearly on every menu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-olive">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center;">
+      <div>
+        <span class="eyebrow" style="color:var(--mustard);">Hours & Location</span>
+        <h2>Come find us</h2>
+        <ul class="hours-list" data-hours-list style="color: var(--bone);"></ul>
+        <p style="margin-top:1.5rem;">
+          <span data-field="address">123 Main Street, Your City</span><br>
+          <span data-field="phone">(555) 123-4567</span>
+        </p>
+        <a href="/contact" class="btn btn-light" style="margin-top:1rem;">Get Directions</a>
+      </div>
+      <div class="gallery-grid" data-gallery-preview="4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dim">
+  <div class="container" style="text-align:center;">
+    <span class="eyebrow">Reserve your table</span>
+    <h2>We'd love to have you</h2>
+    <p style="max-width:520px; margin:0 auto 1.5rem;">Booking ahead means less waiting and more eating. Reserve online in under a minute.</p>
+    <a href="/reservations" class="btn">Reserve a Table</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:var(--bone); margin-bottom:0.75rem;"><span class="stamp" style="color:var(--bone);">CC</span> <span data-field="restaurantName">Clean Creations</span></div>
+        <p style="color:rgba(246,243,234,0.7); max-width:320px;" data-field="tagline">Real food, honestly made.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="/menu">Menu</a></p>
+        <p><a href="/about">About</a></p>
+        <p><a href="/gallery">Gallery</a></p>
+        <p><a href="/reservations">Reservations</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p data-field="address">123 Main Street, Your City</p>
+        <p data-field="phone">(555) 123-4567</p>
+        <p data-field="email">hello@cleancreations.online</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Clean Creations. All rights reserved.</span>
+      <span><a href="/admin">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

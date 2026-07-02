@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> <span data-field="restaurantName">Clean Creations</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about" class="active">About</a></li>
+      <li><a href="/gallery">Gallery</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/reservations" class="btn">Reserve a Table</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section>
+  <div class="container grid grid-2" style="align-items:center;">
+    <div>
+      <span class="eyebrow" data-field="aboutTitle">Our Story</span>
+      <h1>How Clean Creations started</h1>
+      <p data-field="aboutBody">Clean Creations started with one idea: food should be simple, fresh, and made without shortcuts. Every dish on our menu is built from whole ingredients, sourced close to home, and cooked to order.</p>
+    </div>
+    <img src="/images/about.jpg" alt="Inside Clean Creations" data-field="aboutImage" style="border-radius:3px;">
+  </div>
+</section>
+
+<section class="section-dim">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">What guides us</span>
+      <h2>Our values</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="card-body">
+        <span class="tag-stamp">01</span>
+        <h3>Whole ingredients</h3>
+        <p>Nothing pre-made. If it can't be pronounced, it's not on our shelves.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <span class="tag-stamp rust">02</span>
+        <h3>Local sourcing</h3>
+        <p>We build relationships with nearby farms and purveyors, not distribution catalogs.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <span class="tag-stamp mustard">03</span>
+        <h3>Cooked to order</h3>
+        <p>Every plate leaves the kitchen made for the person eating it, not sitting under a heat lamp.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-olive">
+  <div class="container grid grid-2">
+    <div>
+      <span class="eyebrow" style="color:var(--mustard);">Visit us</span>
+      <h2>Hours</h2>
+      <ul class="hours-list" data-hours-list style="color:var(--bone);"></ul>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:var(--mustard);">Find us</span>
+      <h2>Location</h2>
+      <p data-field="address">123 Main Street, Your City</p>
+      <p data-field="phone">(555) 123-4567</p>
+      <a href="/contact" class="btn btn-light">Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Clean Creations. All rights reserved.</span>
+      <span><a href="/admin">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

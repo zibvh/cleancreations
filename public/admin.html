@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Login — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .admin-shell { display: none; }
+  .admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: var(--space-3); }
+  .admin-tab { padding: 0.6rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--olive); background: transparent; color: var(--olive); font-weight: 600; cursor: pointer; }
+  .admin-tab.active { background: var(--olive); color: var(--bone); }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+  .admin-table { width: 100%; border-collapse: collapse; background: var(--bone); }
+  .admin-table th, .admin-table td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid rgba(28,27,23,0.1); font-size: 0.92rem; vertical-align: top; }
+  .admin-table th { font-family: var(--font-body); text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: rgba(28,27,23,0.6); }
+  .small-btn { font-size: 0.8rem; padding: 0.4rem 0.75rem; border-radius: 3px; border: 1.5px solid var(--olive); background: transparent; color: var(--olive); cursor: pointer; }
+  .small-btn.danger { border-color: var(--rust); color: var(--rust); }
+  .small-btn.primary { background: var(--olive); color: var(--bone); }
+  .login-shell { max-width: 380px; margin: 5rem auto; }
+  .card-form { background: var(--bone); border: 1px solid rgba(28,27,23,0.1); padding: var(--space-3); border-radius: var(--radius); }
+  .field-group { margin-bottom: var(--space-2); }
+  .hint { font-size: 0.82rem; color: rgba(28,27,23,0.6); margin-top: -0.5rem; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> Clean Creations</a>
+    <ul class="nav-links"><li><a href="/">Back to site</a></li></ul>
+  </nav>
+</header>
+
+<div class="container" style="padding: var(--space-4) 0;">
+
+  <!-- Login form -->
+  <div id="login-shell" class="login-shell">
+    <div class="card-form">
+      <h2 style="margin-top:0;">Staff Login</h2>
+      <p class="hint" style="margin-bottom:1.5rem;">Sign in to edit the website.</p>
+      <form id="login-form">
+        <div class="field-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required>
+        </div>
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Log In</button>
+        <div class="form-status" id="login-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin dashboard -->
+  <div id="admin-shell" class="admin-shell">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-3);">
+      <div>
+        <span class="eyebrow">Dashboard</span>
+        <h1 style="margin:0;">Edit your website</h1>
+      </div>
+      <button class="btn btn-outline" id="logout-btn">Log Out</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="content">Site Content</button>
+      <button class="admin-tab" data-tab="menu">Menu</button>
+      <button class="admin-tab" data-tab="gallery">Gallery</button>
+      <button class="admin-tab" data-tab="reservations">Reservations</button>
+      <button class="admin-tab" data-tab="messages">Messages</button>
+    </div>
+
+    <!-- Site Content -->
+    <div class="admin-panel active" id="panel-content">
+      <form id="content-form" class="form-grid" style="max-width:640px;">
+        <div class="field-group">
+          <label for="c-restaurantName">Restaurant name</label>
+          <input id="c-restaurantName" name="restaurantName">
+        </div>
+        <div class="field-group">
+          <label for="c-tagline">Tagline (shown in the hero)</label>
+          <input id="c-tagline" name="tagline">
+        </div>
+        <div class="field-group">
+          <label for="c-heroImage">Hero image URL</label>
+          <input id="c-heroImage" name="heroImage">
+          <p class="hint">Paste an image URL, or upload your image to a host and paste the link here.</p>
+        </div>
+        <div class="field-group">
+          <label for="c-aboutTitle">About section title</label>
+          <input id="c-aboutTitle" name="aboutTitle">
+        </div>
+        <div class="field-group">
+          <label for="c-aboutBody">About section text</label>
+          <textarea id="c-aboutBody" name="aboutBody" rows="5"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="c-aboutImage">About image URL</label>
+          <input id="c-aboutImage" name="aboutImage">
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="c-address">Address</label>
+            <input id="c-address" name="address">
+          </div>
+          <div class="field-group">
+            <label for="c-phone">Phone</label>
+            <input id="c-phone" name="phone">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="c-email">Public email</label>
+          <input id="c-email" name="email">
+        </div>
+        <div class="field-group">
+          <label>Hours (one per line, format: Days | Time)</label>
+          <textarea id="c-hours" rows="3" placeholder="Monday - Friday | 11:00 AM - 9:00 PM"></textarea>
+        </div>
+        <button type="submit" class="btn">Save Changes</button>
+        <div class="form-status" id="content-status"></div>
+      </form>
+    </div>
+
+    <!-- Menu -->
+    <div class="admin-panel" id="panel-menu">
+      <div class="card-form" style="margin-bottom:var(--space-3);">
+        <h3 style="margin-top:0;">Add a menu item</h3>
+        <form id="menu-add-form" class="form-grid">
+          <div class="form-row-2">
+            <div class="field-group"><label>Name</label><input name="name" required></div>
+            <div class="field-group"><label>Price ($)</label><input name="price" type="number" step="0.01" min="0" required></div>
+          </div>
+          <div class="field-group"><label>Description</label><input name="description"></div>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label>Category</label>
+              <select name="category" required>
+                <option>Starters</option><option>Bowls</option><option>Mains</option>
+                <option>Sides</option><option>Drinks</option><option>Desserts</option>
+              </select>
+            </div>
+            <div class="field-group"><label>Tags (comma separated)</label><input name="tags" placeholder="vegan, gluten-free"></div>
+          </div>
+          <button type="submit" class="btn">Add Item</button>
+          <div class="form-status" id="menu-add-status"></div>
+        </form>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="menu-table">
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Visible</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gallery -->
+    <div class="admin-panel" id="panel-gallery">
+      <div class="card-form" style="margin-bottom:var(--space-3);">
+        <h3 style="margin-top:0;">Add a photo</h3>
+        <form id="gallery-add-form" class="form-grid">
+          <div class="field-group"><label>Image URL</label><input name="url" placeholder="https://..." required></div>
+          <button type="submit" class="btn">Add Photo</button>
+          <div class="form-status" id="gallery-add-status"></div>
+        </form>
+      </div>
+      <div class="gallery-grid" id="gallery-admin-grid"></div>
+    </div>
+
+    <!-- Reservations -->
+    <div class="admin-panel" id="panel-reservations">
+      <div style="overflow-x:auto;">
+        <table class="admin-table" id="reservations-table">
+          <thead><tr><th>Name</th><th>Party</th><th>Date</th><th>Time</th><th>Contact</th><th>Status</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="admin-panel" id="panel-messages">
+      <div id="messages-list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

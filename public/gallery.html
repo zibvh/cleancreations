@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Clean Creations</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="container nav">
+    <a href="/" class="brand"><span class="stamp">CC</span> <span data-field="restaurantName">Clean Creations</span></a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/menu">Menu</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/gallery" class="active">Gallery</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/reservations" class="btn">Reserve a Table</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section style="padding-bottom:1rem;">
+  <div class="container">
+    <span class="eyebrow">A look inside</span>
+    <h1>Gallery</h1>
+    <p style="max-width:560px;">The food, the space, and the people behind Clean Creations.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="gallery-grid" id="gallery-full">
+      <p>Loading photos…</p>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(28,27,23,0.92); z-index:200; align-items:center; justify-content:center; padding:2rem;">
+  <img id="lightbox-img" src="" alt="" style="max-width:90vw; max-height:85vh; border-radius:4px;">
+  <button id="lightbox-close" aria-label="Close" style="position:absolute; top:1.5rem; right:1.5rem; background:none; border:none; color:#f6f3ea; font-size:2rem; cursor:pointer;">&times;</button>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Clean Creations. All rights reserved.</span>
+      <span><a href="/admin">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script src="/js/gallery.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
